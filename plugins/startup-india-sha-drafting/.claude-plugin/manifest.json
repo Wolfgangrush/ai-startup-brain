@@ -1,0 +1,17 @@
+{
+  "name": "startup-india-sha-drafting",
+  "version": "0.1.0",
+  "description": "wolfgang_rush plugin for drafting Shareholders' Agreements for Indian startups. Entrenchment clauses (Companies Act 2013 Section 5), Indian RoFR/RoFO, tag-along/drag-along, Section 42 Private Placement compliance, FEMA overlay for foreign investors, and 4-state stamp duty.",
+  "author": "Rushikesh R. Mahajan (wolfgang_rush)",
+  "license": "MIT",
+  "plugin_type": "drafting",
+  "jurisdiction": "IN",
+  "vertical": "startup",
+  "agents": ["reader", "format", "drafter", "verifier", "refiner", "overseer"],
+  "skills": ["sha-standard", "sha-investment"],
+  "dependencies": { "mempalace": "3.0.0" },
+  "state_coverage": ["Maharashtra", "Karnataka", "Delhi", "Tamil Nadu"],
+  "stamp_duty": true,
+  "fema_overlay": true,
+  "rule_36_compliant": true
+}

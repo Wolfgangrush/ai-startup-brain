@@ -1,0 +1,28 @@
+{
+  "name": "startup-india-founders-agreement-drafting",
+  "version": "0.1.0",
+  "description": "wolfgang_rush plugin for drafting Indian startup founders' agreements with co-founder exit, vesting, IP assignment, and 4-state stamp duty overlay.",
+  "author": "Rushikesh R. Mahajan (wolfgang_rush)",
+  "license": "MIT",
+  "plugin_type": "drafting",
+  "jurisdiction": "IN",
+  "vertical": "startup",
+  "agents": [
+    "reader",
+    "format",
+    "drafter",
+    "verifier",
+    "refiner",
+    "overseer"
+  ],
+  "skills": [
+    "founder-agreement-standard",
+    "founder-exit-vesting"
+  ],
+  "dependencies": {
+    "mempalace": "3.0.0"
+  },
+  "state_coverage": ["Maharashtra", "Karnataka", "Delhi", "Tamil Nadu"],
+  "stamp_duty": true,
+  "rule_36_compliant": true
+}

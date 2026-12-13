@@ -1,0 +1,17 @@
+{
+  "name": "startup-india-isafe-drafting",
+  "version": "0.1.0",
+  "description": "wolfgang_rush plugin for drafting iSAFE instruments (CCPS structure) for Indian startups. Covers INR and foreign investment routes, Companies Act 2013 Section 42 Private Placement, FEMA Rule 21 FMV computation, FC-GPR filing stub, and 4-state stamp duty.",
+  "author": "Rushikesh R. Mahajan (wolfgang_rush)",
+  "license": "MIT",
+  "plugin_type": "drafting",
+  "jurisdiction": "IN",
+  "vertical": "startup",
+  "agents": ["reader", "format", "drafter", "verifier", "refiner", "overseer"],
+  "skills": ["isafe-inr", "isafe-foreign"],
+  "dependencies": { "mempalace": "3.0.0" },
+  "state_coverage": ["Maharashtra", "Karnataka", "Delhi", "Tamil Nadu"],
+  "stamp_duty": true,
+  "fema_currency_watch": true,
+  "rule_36_compliant": true
+}

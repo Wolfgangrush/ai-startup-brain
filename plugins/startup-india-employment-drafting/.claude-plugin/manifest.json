@@ -1,0 +1,18 @@
+{
+  "name": "startup-india-employment-drafting",
+  "version": "0.1.0",
+  "description": "wolfgang_rush plugin for drafting employment documents for Indian startups. Employment contracts, offer letters with salary structure (EPF/ESI/Gratuity/Bonus), POSH Policy with Internal Committee constitution, POSH Annual Report stub, and DPDP Act 2023 employee data overlay. 4-state Shops & Establishments compliance.",
+  "author": "Rushikesh R. Mahajan (wolfgang_rush)",
+  "license": "MIT",
+  "plugin_type": "drafting",
+  "jurisdiction": "IN",
+  "vertical": "startup",
+  "agents": ["reader", "format", "drafter", "verifier", "refiner", "overseer"],
+  "skills": ["employment-standard", "employment-offer", "employment-posh"],
+  "dependencies": { "mempalace": "3.0.0" },
+  "state_coverage": ["Maharashtra", "Karnataka", "Delhi", "Tamil Nadu"],
+  "stamp_duty": true,
+  "posh_compliance": true,
+  "dpdp_overlay": true,
+  "rule_36_compliant": true
+}
