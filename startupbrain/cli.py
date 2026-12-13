@@ -40,18 +40,22 @@ REPO_URL = "git+https://github.com/Wolfgangrush/ai-startup-brain.git"
 def cmd_update(args):
     """Pull the latest firm code, skills, and prompts from upstream.
 
-    Wraps `pip install --upgrade git+<REPO_URL>`. Touches firm code only —
-    user matter data + the project-root CLAUDE.md are NEVER overwritten.
+    Step 1 force-reinstalls the package code (`--force-reinstall --no-deps`), because a plain
+    `pip install --upgrade git+<REPO_URL>` is a no-op when the version number is unchanged.
+    Step 2 is a normal install, so any newly required dependency is still installed.
+    Touches the installed code only — user data + the project-root CLAUDE.md / AGENTS.md
+    are NEVER overwritten.
     """
     import subprocess
 
     print("\n  Updating firm code from upstream…")
     print(f"  Source: {REPO_URL}")
     print("  Your matter data + your project CLAUDE.md will NOT be touched.\n")
-    cmd = [sys.executable, "-m", "pip", "install", "--upgrade", REPO_URL]
-    if getattr(args, "quiet", False):
-        cmd.insert(-1, "--quiet")
-    rc = subprocess.call(cmd)
+    quiet = ["--quiet"] if getattr(args, "quiet", False) else []
+    pip = [sys.executable, "-m", "pip", "install"]
+    rc = subprocess.call(pip + quiet + ["--upgrade", "--force-reinstall", "--no-deps", REPO_URL])
+    if rc == 0:
+        rc = subprocess.call(pip + quiet + [REPO_URL])
     if rc == 0:
         print("\n  ✅ Firm updated. Restart any open `ai-startup-brain` session.")
         print("     To see what's new in this version, run:")

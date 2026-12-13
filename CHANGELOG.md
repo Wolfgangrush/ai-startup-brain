@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.1.1 — 2026-12-13
+
+- `ai-startup-brain update` now really updates: it force-reinstalls the package code, then runs a normal install for any new dependency. Before, `pip install --upgrade` did nothing when the version number was unchanged, while still printing success.
+- `init` seeds AGENTS.md for Codex; AGENTS.md gains a no-publishing rule and how to load the drafting skills in Codex.
+
 ## v0.1.0 — Community edition (2026-12-13)
 
 - First public community edition of AI Startup Brain: the local-first memory brain plus the five India-startup drafting plugins (incorporation, founders' agreement, iSAFE, employment, SHA). MIT.

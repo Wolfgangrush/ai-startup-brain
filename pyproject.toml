@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "startupbrain"
-version = "0.1.0"
+version = "0.1.1"
 description = "AI Startup Brain - Community edition (local-first, MIT). The legal memory brain of your startup's founding and growth stack: incorporation, founders' agreement, iSAFE, employment/ESOP, and shareholders' agreement (SHA)."
 readme = "README.md"
 requires-python = ">=3.9"
