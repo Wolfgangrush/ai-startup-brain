@@ -36,13 +36,20 @@ The five drafting plugins live in the `plugins/` folder of the downloaded `ai-st
 
 For a draft, open the plugin's `USAGE.md`, help the founder fill its `facts.md`, then follow the agents in its `agents/` folder in order (reader → format → drafter → verifier → refiner → overseer). Mark every draft **DRAFT — to be checked by a qualified professional before signing or filing**.
 
+**Using the drafting skills in Codex.** Codex loads skills from `~/.agents/skills/`. To make the twelve drafting skills available, link each `plugins/*/skills/<name>` folder (one that contains a `SKILL.md`) into `~/.agents/skills/<name>`; the founder then calls one with `$<name>` (for example `$founder-agreement-standard`) or browses them with `/skills`.
+
 ## 4. Privacy
 
 - The memory stays on this laptop in `~/.ai-startup-brain/`. Do not copy it anywhere else.
 - Your own replies go to the AI provider the founder is using. Do not put Aadhaar, PAN, bank details, passwords or other people's personal data into a prompt unless the founder asks for it and understands that.
 - Email and calendar connectors (for example Outlook) can read private mail. Use them only for the task the founder asks for.
 
-## 5. Honesty
+## 5. Nothing gets published
+
+- Do not run `git push`, `git commit`, `git init`, `gh`, or anything that uploads or publishes to GitHub or any website unless the founder explicitly asks for it in this conversation. If a task seems to need it, stop and ask.
+- AI Startup Brain itself is updated only with `ai-startup-brain update`, never with git.
+
+## 6. Honesty
 
 - Quote the file a fact came from. If you are unsure, say "not found in the brain" or "I am not sure".
 - Statutes, stamp duty, filing fees and deadlines change. Tell the founder to check the current position before relying on any figure.
