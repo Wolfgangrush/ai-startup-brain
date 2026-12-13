@@ -104,30 +104,37 @@ def cmd_finalize(args):
     return finalize_matter(args.matter, max_cpu=args.max_cpu)
 
 
-def _copy_claude_md_template(target_dir: Path) -> None:
-    """Copy templates/CLAUDE.md into the user's project root on init.
-
-    Skipped if the user already has a CLAUDE.md (their customisations win).
-    """
+def _seed_template(target_dir: Path, name: str, hint: str) -> None:
+    """Copy templates/<name> into the user's project root, unless the user already has one."""
     import shutil
 
-    target = Path(target_dir).expanduser().resolve() / "CLAUDE.md"
+    target = Path(target_dir).expanduser().resolve() / name
     if target.exists():
-        print(f"  CLAUDE.md already present at {target} — preserving your version.")
+        print(f"  {name} already present at {target} — preserving your version.")
         return
     # templates/ ships inside the package — works for both pip-installed and source checkout.
     pkg_dir = Path(__file__).resolve().parent
     candidates = [
-        pkg_dir / "templates" / "CLAUDE.md",  # canonical: shipped with wheel
-        pkg_dir.parent / "templates" / "CLAUDE.md",  # legacy source-checkout fallback
+        pkg_dir / "templates" / name,  # canonical: shipped with wheel
+        pkg_dir.parent / "templates" / name,  # legacy source-checkout fallback
     ]
     for src in candidates:
         if src.exists():
             shutil.copy(src, target)
-            print(f"  CLAUDE.md template written: {target}")
-            print("     Edit it with your firm name + advocate details.")
+            print(f"  {name} template written: {target}")
+            print(f"     {hint}")
             return
-    print("  (templates/CLAUDE.md not found in package — skipping CLAUDE.md seed.)")
+    print(f"  (templates/{name} not found in package — skipping {name} seed.)")
+
+
+def _copy_claude_md_template(target_dir: Path) -> None:
+    """Seed the assistant instruction files on init.
+
+    CLAUDE.md is read by Claude Code; AGENTS.md is read by Codex and other agents.
+    Each is skipped if the user already has one (their customisations win).
+    """
+    _seed_template(target_dir, "CLAUDE.md", "Edit it with your own details and rules.")
+    _seed_template(target_dir, "AGENTS.md", "Codex reads this file; edit it to add your own rules.")
 
 
 def cmd_init(args):

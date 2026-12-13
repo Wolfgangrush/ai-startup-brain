@@ -73,11 +73,25 @@ ai-startup-brain wake-up                  # short context summary for the next A
 ai-startup-brain status                   # what has been filed
 ```
 
-### Step 5 (optional) — Connect it to Claude
+### Step 5 (optional) — Connect it to your AI assistant
+
+`ai-startup-brain init` writes two instruction files into your company folder: `CLAUDE.md` (read by Claude Code) and `AGENTS.md` (read by Codex and other agents). Open your assistant **inside that folder** so it reads them.
+
+**Codex** — add the brain as an MCP server in `~/.codex/config.toml`. Use the full path to the Python that has `ai-startup-brain` installed (`which python3` inside your virtual environment):
+
+```toml
+[mcp_servers.ai-startup-brain]
+command = "/full/path/to/python3"
+args = ["-m", "startupbrain.mcp_server"]
+```
+
+**Claude Code:**
 
 ```bash
 claude mcp add ai-startup-brain -- python3 -m startupbrain.mcp_server
 ```
+
+Without MCP, any assistant can still use the brain through the terminal commands above (`ai-startup-brain search …`); `AGENTS.md` tells it to.
 
 ---
 
